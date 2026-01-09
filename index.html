@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر فوريفر | Forever Store</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Tahoma, sans-serif;
+    background: #f6f8fa;
+    color: #333;
+}
+
+header {
+    background: #ffffff;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+header img {
+    width: 100px;
+    max-width: 100%;
+}
+
+header h1 {
+    color: #4CAF50;
+    font-size: 24px;
+}
+
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 0;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: #fff;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.product h3 {
+    color: #4CAF50;
+    font-size: 18px;
+}
+
+.product p {
+    font-size: 14px;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+button {
+    background: #4CAF50;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #43a047;
+}
+
+.cart {
+    background: #ffffff;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.cart h2 {
+    color: #4CAF50;
+    font-size: 20px;
+}
+
+.whatsapp {
+    background: #25D366;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+    font-size: 14px;
+}
+
+/* 📱 هواتف */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 20px;
+    }
+    .product img {
+        height: 150px;
+    }
+}
+
+/* 📱 تابلت */
+@media (max-width: 768px) {
+    .container {
+        width: 98%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.jpg" alt="Forever Logo">
+    <h1>متجر فوريفر الصحي</h1>
+    <p>منتجات طبيعية 100%</p>
+</header>
+
+<div class="container">
+
+<div class="products">
+
+<div class="product">
+<img src="pulpe copy.jpg">
+<h3>Aloe Vera Pulpe</h3>
+<p>مشروب الألوفيرا الطبيعي، يدعم الهضم، يقوي المناعة وينقّي الجسم.</p>
+<div class="price">425 DH</div>
+<button onclick="addToCart('Aloe Vera Pulpe',425)">إضافة للسلة</button>
+</div>
+
+<div class="product">
+<img src="stick.jpg">
+<h3>Stick Déodorant</h3>
+<p>مزيل عرق طبيعي بدون كحول، لطيف على البشرة وحماية طويلة.</p>
+<div class="price">120 DH</div>
+<button onclick="addToCart('Stick Déodorant',120)">إضافة للسلة</button>
+</div>
+
+<div class="product">
+<img src="forever kids.jpg">
+<h3>Forever Kids</h3>
+<p>فيتامينات للأطفال، تقوي المناعة وتساعد على النمو الصحي.</p>
+<div class="price">227 DH</div>
+<button onclick="addToCart('Forever Kids',227)">إضافة للسلة</button>
+</div>
+
+<div class="product">
+<img src="forever-royal-jelly.jpg">
+<h3>Royal Jelly</h3>
+<p>غذاء ملكات النحل، يعزز الطاقة والمناعة.</p>
+<div class="price">539 DH</div>
+<button onclick="addToCart('Royal Jelly',539)">إضافة للسلة</button>
+</div>
+
+<div class="product">
+<img src="forever-bee-propoliss.jpg">
+<h3>Propolis Comprimé</h3>
+<p>مكمل طبيعي مضاد للبكتيريا.</p>
+<div class="price">520 DH</div>
+<button onclick="addToCart('Propolis Comprimé',520)">إضافة للسلة</button>
+</div>
+
+<div class="product">
+<img src="Propolis_stehend_02-2048x1755.jpg">
+<h3>Propolis Crème</h3>
+<p>كريم مرطب ومصلح للبشرة.</p>
+<div class="price">322 DH</div>
+<button onclick="addToCart('Propolis Crème',322)">إضافة للسلة</button>
+</div>
+
+</div>
+
+<div class="cart">
+<h2>🛒 سلة المشتريات</h2>
+<ul id="cartItems"></ul>
+<p><strong>المجموع:</strong> <span id="total">0 DH</span></p>
+<p>💳 طريقة الأداء: <strong>الدفع عند الاستلام</strong></p>
+<button class="whatsapp" onclick="sendWhatsApp()">📱 اطلب عبر واتساب</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 متجر فوريفر – جميع الحقوق محفوظة
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    total += price;
+    renderCart();
+}
+
+function renderCart() {
+    let list = document.getElementById("cartItems");
+    list.innerHTML = "";
+    cart.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = item.name + " - " + item.price + " DH";
+        list.appendChild(li);
+    });
+    document.getElementById("total").textContent = total + " DH";
+}
+
+function sendWhatsApp() {
+    if(cart.length === 0){
+        alert("السلة فارغة");
+        return;
+    }
+
+    let message = "🛒 طلب جديد:%0A";
+    cart.forEach(item => {
+        message += "- " + item.name + " (" + item.price + " DH)%0A";
+    });
+    message += "%0A💰 المجموع: " + total + " DH";
+    message += "%0A💳 طريقة الأداء: الدفع عند الاستلام";
+
+    window.open("https://wa.me/212652839970?text=" + message, "_blank");
+}
+</script>
+
+</body>
+</html>
